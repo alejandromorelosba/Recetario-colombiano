@@ -36,8 +36,8 @@ router.post(
 
     const { rows } = await db.query(
       `INSERT INTO app_user (username, email, password_hash)
-       VALUES ($1, $2, $3)
-       RETURNING id_user, username, email, role`,
+      VALUES ($1, $2, $3)
+      RETURNING id_user, username, email, role`,
       [username, email, passwordHash]
     );
     const user = rows[0];
@@ -54,7 +54,7 @@ router.post(
 
     const { rows } = await db.query(
       `SELECT id_user, username, email, role, password_hash
-         FROM app_user WHERE lower(email) = lower($1)`,
+        FROM app_user WHERE lower(email) = lower($1)`,
       [email]
     );
     const user = rows[0];
