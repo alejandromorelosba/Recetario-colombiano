@@ -122,6 +122,11 @@ header{
 }
 
 .cabezaraReceta h2{
+    font-size: 32px;
+    color: var(--resaltar);
+}
+
+.cabezaraReceta h2{
     font-size: 24px;
 }
 

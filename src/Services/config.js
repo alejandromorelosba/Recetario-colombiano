@@ -1,7 +1,26 @@
-/**
- * Configuracion centralizada de la API.
- * Parcel reemplaza process.env.API_URL en tiempo de build
- * usando el archivo .env (desarrollo) o .env.production (build de produccion).
- * Si no existe la variable, se usa localhost como valor por defecto.
- */
-export const API_URL = process.env.API_URL || "http://localhost:3000";
+require('dotenv').config();
+const { z } = require('zod');
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().positive().default(3000),
+  DATABASE_URL: z.string().min(1, 'DATABASE_URL es obligatoria'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 caracteres'),
+  JWT_EXPIRES_IN: z.string().default('7d'),
+  FRONTEND_URL: z.string().default('http://localhost:1234'),
+  DB_SSL: z.enum(['true', 'false']).optional(),
+});
+
+const parsed = schema.safeParse(process.env);
+if (!parsed.success) {
+  console.error('Configuracion invalida (revisa tus variables de entorno):');
+  parsed.error.issues.forEach((i) => console.error(` - ${i.path.join('.')}: ${i.message}`));
+  process.exit(1);
+}
+
+const config = parsed.data;
+config.allowedOrigins = config.FRONTEND_URL.split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+module.exports = config;
