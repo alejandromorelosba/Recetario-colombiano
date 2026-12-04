@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "start": "parcel src/index.html src/login.html src/Registrar.html",
-    "build": "parcel build src/index.html src/login.html src/Registrar.html --dist-dir dist --no-source-maps",
-    "api": "node src/Services/api.js",
+    "start": "parcel src/index.html src/Aperitivos.html src/Postre.html src/Departamentos.html src/Contantos.html --dist-dir dist --no-source-maps",
+    "build": "parcel src/index.html src/Aperitivos.html src/Postre.html src/Departamentos.html src/Contantos.html --dist-dir dist --no-source-maps",
     "dev": "concurrently \"npm:api\" \"npm:start\"",
     "test": "node --test \"test/*.test.js\""
   },
@@ -24,7 +23,12 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "buffer": "^6.0.3",
     "concurrently": "^10.0.4",
-    "parcel": "^2.16.4"
+    "crypto-browserify": "^3.12.1",
+    "os-browserify": "^0.3.0",
+    "parcel": "^2.16.4",
+    "path-browserify": "^1.0.1",
+    "process": "^0.11.10"
   }
 }

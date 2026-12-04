@@ -2,21 +2,6 @@
 import React from "react";
 import "./navBar.css";
 
-// Enlaces de la fila inferior (aun en desarrollo)
-const enlaces = [
-    { texto: "Receta", href: "/recetas" },
-    { texto: "Aperitivos", href: "/Aperitivos" },
-    { texto: "postres", href: "/Postres" },
-    { texto: "departamentos", href: "/Departamentos" },
-    { texto: "contactos", href: "/Contactos" },
-];
-
-// Evita que el enlace navegue y avisa que la funcion no esta lista
-function enDesarrollo(evento) {
-    evento.preventDefault();
-    alert("los links de ver las demas opciones estan en desarrollo.");
-}
-
 export default function NavBar() {
     return (
         // Fila superior: logo + buscador + sesion | Fila inferior: enlaces
@@ -37,11 +22,11 @@ export default function NavBar() {
             </ul>
 
             <ul className="navLinks">
-                {enlaces.map((enlace) => (
-                    <li key={enlace.href}>
-                        <a href={enlace.href} onClick={enDesarrollo}>{enlace.texto}</a>
-                    </li>
-                ))}
+                <li><a href="../../index.html">Receta</a></li>
+                <li><a href="../../Aperitivos.html">Aperitivos</a></li>
+                <li><a href="../../Postre.html">Postres</a></li>
+                <li><a href="../../Departamentos.html">Departamentos</a></li>
+                <li><a href="../../Contantos.html">Contactos</a></li>
             </ul>
 
         </nav>
