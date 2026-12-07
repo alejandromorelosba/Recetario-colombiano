@@ -17,9 +17,9 @@
     /* ===== Banderas de los paises y municipios ===== */
 
     /*-----Bandera colombiana-----*/
-    --bandera1: rgba(255, 205, 0, 1);
-    --bandera2: rgba(0, 102, 204, 1);
-    --bandera3: rgba(200, 0, 0, 1);
+    --bandera-colombiana1: rgba(255, 205, 0, 1);
+    --bandera-colombiana2: rgba(0, 102, 204, 1);
+    --bandera-colombiana3: rgba(200, 0, 0, 1);
 
     /* ---- Derivados de la paleta (tintes/oscuros para fondos suaves, hover y contraste AA) ---- */
     --principal-suave: rgb(252, 238, 198);   /* amarillo principal al 30 % sobre blanco */

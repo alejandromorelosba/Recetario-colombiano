@@ -1,34 +1,50 @@
 {
-  "name": "login-react",
-  "version": "1.0.0",
+  "name": "recetario-colombiano",
+  "version": "2.0.1",
   "description": "",
   "scripts": {
-    "start": "parcel src/index.html src/Aperitivos.html src/Postre.html src/Departamentos.html src/Contantos.html --dist-dir dist --no-source-maps",
-    "build": "parcel src/index.html src/Aperitivos.html src/Postre.html src/Departamentos.html src/Contantos.html --dist-dir dist --no-source-maps",
-    "dev": "concurrently \"npm:api\" \"npm:start\"",
-    "test": "node --test \"test/*.test.js\""
+    "start": "parcel \"src/*.html\" --dist-dir dist --no-source-maps",
+    "build": "parcel build \"src/*.html\" --dist-dir dist --no-source-maps",
+    "api": "node src/Services/server.js",
+    "api:dev": "node --watch src/Services/server.js",
+    "dev": "concurrently \"npm:api:dev\" \"npm:start\"",
+    "test": "jest --runInBand",
+    "seed": "node src/scripts/seed.js",
+    "make-admin": "node src/scripts/make-admin.js",
+    "smoke": "node src/scripts/smoke-test.js"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@capacitor/android": "^8.5.0",
-    "@capacitor/cli": "^8.5.0",
     "@capacitor/core": "^8.5.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
     "pg": "^8.22.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "buffer": "^6.0.3",
+    "@capacitor/cli": "^8.5.0",
     "concurrently": "^10.0.4",
-    "crypto-browserify": "^3.12.1",
-    "os-browserify": "^0.3.0",
+    "jest": "^29.7.0",
     "parcel": "^2.16.4",
-    "path-browserify": "^1.0.1",
-    "process": "^0.11.10"
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "./test/setup.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/dist/"
+    ]
   }
 }

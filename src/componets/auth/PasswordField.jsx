@@ -6,7 +6,7 @@ export default function PasswordField({ id, label, value, onChange, error, place
         <div className={`field ${onToggle ? "campo-password" : ""}`}>
             <label htmlFor={id}>{label}</label>
             <input id={id} type={mostrar ? "text" : "password"} placeholder={placeholder} value={value}
-                onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} />
+                   onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} />
             {onToggle && <button type="button" className="toggle-password" onClick={onToggle}>{mostrar ? "Ocultar" : "Mostrar"}</button>}
             {error && <span className="error-campo">{error}</span>}
         </div>

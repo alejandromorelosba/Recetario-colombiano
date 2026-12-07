@@ -3,7 +3,7 @@
 .navFila { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; }
 .navLogo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--main-background); font-family: var(--titulos); font-size: 1.35rem; white-space: nowrap; }
 .navLogo strong { color: var(--color-principal); }
-.navBandera { width: 28px; height: 20px; border-radius: 4px; background: linear-gradient(var(--bandera1) 50%, var(--bandera2) 50% 75%, var(--bandera3) 75%); box-shadow: 0 0 0 1px rgba(255, 248, 231, 0.35); }
+.navBandera { width: 28px; height: 20px; border-radius: 4px; background: linear-gradient(var(--bandera-colombiana1) 50%, var(--bandera-colombiana2) 50% 75%, var(--bandera-colombiana3) 75%); box-shadow: 0 0 0 1px rgba(255, 248, 231, 0.35); }
 
 .searchForm { display: flex; flex: 1; max-width: 460px; margin-left: auto; background: var(--main-background); border-radius: 10px; padding: 4px; box-shadow: var(--sombra); }
 .searchForm input { flex: 1; min-width: 0; width: 100%; font: inherit; color: var(--main-text); border: 0; background: transparent; padding: 0.4rem 0.7rem; }

@@ -1,5 +1,5 @@
 // Uso: npm run make-admin -- correo@ejemplo.com
-const db = require('../src/db');
+const db = require('../Services/db');
 
 (async () => {
   const email = process.argv[2];

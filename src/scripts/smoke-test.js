@@ -1,7 +1,7 @@
 // Prueba de punta a punta contra un servidor y una BD REALES (usa datos de prueba).
 // 1) Inicia la API:  npm start      2) En otra terminal:  npm run smoke
 // Variable opcional: API_URL (por defecto http://localhost:3000)
-const db = require('../src/db');
+const db = require('../Services/db');
 
 const BASE = process.env.API_URL || 'http://localhost:3000';
 let passed = 0;
@@ -86,6 +86,7 @@ function check(name, cond, extra = '') {
   check('admin crea receta 201', created.status === 201, JSON.stringify(created.body));
   const R = created.body.id_recipe;
   check('detalle trae 2 ingredientes y 2 pasos', created.body.ingredients?.length === 2 && created.body.steps?.length === 2);
+  check('tiempo total = 20 + 30 min', created.body.total_time_min === 50);
   check('pasos numerados 1 y 2', created.body.steps?.map((s) => s.step_order).join() === '1,2');
 
   check('usuario normal no crea receta (403)', (await call('POST', '/api/recipes', {
@@ -142,6 +143,71 @@ function check(name, cond, extra = '') {
   check('receta borrada da 404', (await call('GET', `/api/recipes/${R}`)).status === 404);
   const orphan = await db.query('SELECT COUNT(*)::int AS n FROM calificacion WHERE id_recipe = $1', [R]);
   check('cascada: sin calificaciones huérfanas', orphan.rows[0].n === 0);
+
+  // --- Perfil
+  const me = await call('GET', '/api/auth/me', { token: U });
+  check('/me trae estadísticas de actividad', me.body.stats && me.body.stats.comments === 0 && me.body.user.create_time);
+  check('cambiar nombre de usuario', (await call('PUT', '/api/auth/me', { token: U, body: { username: `nuevo_${sfx}` } })).body.user?.username === `nuevo_${sfx}`);
+  check('nombre repetido 409', (await call('PUT', '/api/auth/me', { token: U, body: { username: `admin_${sfx}` } })).status === 409);
+  check('contraseña actual incorrecta 400', (await call('PUT', '/api/auth/password', { token: U, body: { current_password: 'mala_clave1', new_password: 'otra_clave99' } })).status === 400);
+  check('cambiar contraseña 204', (await call('PUT', '/api/auth/password', { token: U, body: { current_password: 'clave12345', new_password: 'otra_clave99' } })).status === 204);
+  check('login con la contraseña nueva', (await call('POST', '/api/auth/login', { body: { email: `user_${sfx}@test.com`, password: 'otra_clave99' } })).status === 200);
+  check('la contraseña vieja ya no sirve', (await call('POST', '/api/auth/login', { body: { email: `user_${sfx}@test.com`, password: 'clave12345' } })).status === 401);
+
+  // --- Imágenes
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+  const upImg = (token, type = 'image/png', body = PNG) =>
+    fetch(`${BASE}/api/images`, { method: 'POST', headers: { 'Content-Type': type, 'X-Filename': encodeURIComponent('ñandú.png'), ...(token && { Authorization: `Bearer ${token}` }) }, body });
+  check('usuario normal no sube imágenes (403)', (await upImg(U)).status === 403);
+  check('sin sesión no sube imágenes (401)', (await upImg(null)).status === 401);
+  check('archivo falso "PNG" rechazado (400)', (await upImg(A, 'image/png', Buffer.from('no soy una imagen'))).status === 400);
+  const upRes = await upImg(A);
+  const up = await upRes.json();
+  check('admin sube imagen 201 con url', upRes.status === 201 && /^\/api\/images\/\d+$/.test(up.url), JSON.stringify(up));
+  const imgRes = await fetch(`${BASE}${up.url}`);
+  const imgBytes = Buffer.from(await imgRes.arrayBuffer());
+  check('imagen pública, mismo contenido y tipo', imgRes.status === 200 && imgRes.headers.get('content-type') === 'image/png' && imgBytes.equals(PNG));
+  check('imagen con CORP cross-origin y caché', imgRes.headers.get('cross-origin-resource-policy') === 'cross-origin' && /immutable/.test(imgRes.headers.get('cache-control')));
+  check('galería admin lista la imagen', (await call('GET', '/api/images', { token: A })).body.some((i) => i.id_image === up.id_image && i.used_by === 0));
+
+  const rec2 = await call('POST', '/api/recipes', {
+    token: A,
+    body: { title: `Sancocho ${sfx}`, imagen: up.url, curiosities: 'Dato 1\nDato 2', servings: 6, id_category: idCat, id_region: idReg,
+            steps: [{ cooking_description: 'Hervir', cooking_time_min: 45 }] },
+  });
+  check('receta con imagen y datos curiosos', rec2.status === 201 && rec2.body.imagen === up.url && rec2.body.curiosities === 'Dato 1\nDato 2');
+  const R2 = rec2.body.id_recipe;
+  const lst = await call('GET', `/api/recipes?search=${encodeURIComponent('sancocho ' + sfx)}`);
+  check('el listado trae tiempo total y porciones', lst.body.data[0]?.total_time_min === 45 && lst.body.data[0]?.servings === 6);
+  check('imagen en uso no se borra (409)', (await call('DELETE', up.url.replace('/api/images/', '/api/images/'), { token: A })).status === 409);
+  await call('PUT', `/api/recipes/${R2}`, { token: A, body: { imagen: null } });
+  check('imagen libre se borra (204)', (await call('DELETE', up.url, { token: A })).status === 204);
+  check('imagen borrada da 404', (await fetch(`${BASE}${up.url}`)).status === 404);
+
+  // --- Catálogos con conteo
+  const catList = await call('GET', '/api/categories');
+  check('categorías con recipe_count', catList.body.find((c) => c.id_category === idCat)?.recipe_count >= 1);
+
+  // --- Estadísticas
+  check('estadísticas: usuario normal 403', (await call('GET', '/api/stats', { token: U })).status === 403);
+  const st = await call('GET', '/api/stats', { token: A });
+  check('estadísticas admin con totales y series', st.status === 200 && st.body.totals.users >= 2 && st.body.totals.recipes >= 1 && st.body.signups_30d.length === 30 && Array.isArray(st.body.recipes_by_category));
+
+  // --- Usuarios y roles
+  check('usuario normal no lista usuarios (403)', (await call('GET', '/api/users', { token: U })).status === 403);
+  const ul = await call('GET', `/api/users?search=${encodeURIComponent('_' + sfx)}`, { token: A });
+  const target = ul.body.data.find((u) => u.email === `user_${sfx}@test.com`);
+  check('admin lista y busca usuarios', ul.status === 200 && !!target && ul.body.pagination.total >= 2);
+  const myId = login.body.user.id_user;
+  check('admin no cambia su propio rol (400)', (await call('PUT', `/api/users/${myId}/role`, { token: A, body: { role: 'user' } })).status === 400);
+  check('admin no se elimina a sí mismo (400)', (await call('DELETE', `/api/users/${myId}`, { token: A })).status === 400);
+  check('ascender a admin', (await call('PUT', `/api/users/${target.id_user}/role`, { token: A, body: { role: 'admin' } })).body.role === 'admin');
+  check('el nuevo admin ya accede al panel', (await call('GET', '/api/stats', { token: U })).status === 200);
+  check('degradar a usuario', (await call('PUT', `/api/users/${target.id_user}/role`, { token: A, body: { role: 'user' } })).body.role === 'user');
+  check('degradado pierde acceso de inmediato (403)', (await call('GET', '/api/stats', { token: U })).status === 403);
+  check('eliminar usuario 204', (await call('DELETE', `/api/users/${target.id_user}`, { token: A })).status === 204);
+  check('su token deja de funcionar (401)', (await call('GET', '/api/auth/me', { token: U })).status === 401);
+  await call('DELETE', `/api/recipes/${R2}`, { token: A });
 
   // --- Limpieza de datos de prueba
   await db.query('DELETE FROM app_user WHERE email LIKE $1', [`%_${sfx}@test.com`]);
