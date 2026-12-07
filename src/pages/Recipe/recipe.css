@@ -1,0 +1,36 @@
+.recetaPagina { padding-top: 1.2rem; }
+.migas { font-size: 0.88rem; color: var(--header); margin-bottom: 1rem; }
+.recetaCabecera { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-bottom: 2rem; }
+.recetaImagen { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); box-shadow: var(--sombra-alta); border: 4px solid #fff; }
+.recetaResumen h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0.7rem 0 0.4rem; }
+.recetaDatos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; padding: 0; margin: 1.1rem 0; }
+.recetaDatos li { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--color-principal); border-radius: 10px; padding: 0.55rem 0.4rem; text-align: center; display: grid; }
+.recetaDatos span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--header); }
+.recetaDatos strong { font-size: 1.05rem; }
+.recetaAcciones { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.recetaAutor { font-size: 0.85rem; margin-top: 0.8rem; }
+
+.recetaTexto { max-width: 80ch; margin-bottom: 2rem; }
+.recetaTexto h2, .recetaPasos h2, .recetaIngredientes h2, .recetaCuriosos h2, .calificar h2 { font-size: 1.5rem; }
+.recetaTexto p { text-align: left; }
+
+.recetaColumnas { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 2rem; margin-bottom: 2rem; align-items: start; }
+.recetaIngredientes { position: sticky; top: 130px; }
+.recetaIngredientes ul { margin: 0; padding-left: 1.2rem; }
+.recetaIngredientes li { padding: 0.25rem 0; border-bottom: 1px dashed var(--borde); }
+.recetaPasos ol { counter-reset: paso; list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.recetaPasos li { counter-increment: paso; position: relative; padding: 0.2rem 0 0 3.2rem; min-height: 2.6rem; }
+.recetaPasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--hover-bottun); color: #fff; font-weight: 700; }
+.recetaPasos li p { margin: 0 0 0.3rem; }
+.recetaPasos li img { margin-top: 0.6rem; border-radius: 10px; max-height: 260px; }
+.recetaCuriosos { background: var(--principal-suave); border-color: var(--color-principal); margin-bottom: 2rem; }
+.recetaCuriosos ul { margin: 0; padding-left: 1.2rem; }
+
+.calificar { display: grid; gap: 0.6rem; }
+.calificarMia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+
+@media (max-width: 860px) {
+    .recetaCabecera, .recetaColumnas { grid-template-columns: 1fr; }
+    .recetaIngredientes { position: static; }
+}
+@media (max-width: 480px) { .recetaDatos { grid-template-columns: repeat(2, 1fr); } }

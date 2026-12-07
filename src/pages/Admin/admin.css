@@ -1,0 +1,95 @@
+.adminShell > * { min-width: 0; }
+.adminShell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.6rem; padding-top: 1.5rem; align-items: start; }
+.adminMenu { position: sticky; top: 130px; background: var(--tarjetas); border: 1px solid var(--borde); border-top: 6px solid var(--hover-bottun); border-radius: var(--radio); padding: 1rem; box-shadow: var(--sombra); }
+.adminMenu h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.adminMenu nav { display: grid; gap: 0.15rem; }
+.adminMenu a { padding: 0.5rem 0.75rem; border-radius: 8px; text-decoration: none; color: var(--main-text); font-weight: 600; font-size: 0.93rem; }
+.adminMenu a:hover { background: var(--main-background); }
+.adminMenu a[aria-current="page"] { background: var(--hover-bottun); color: #fff; }
+.adminContenido h1 { font-size: 1.8rem; }
+.adminTitulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.adminTitulo h1 { margin: 0; }
+.adminBuscar { max-width: 360px; }
+
+.statGrid { list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
+.statCard a, .statCard div { display: grid; gap: 0.1rem; background: #fff; border: 1px solid var(--borde); border-left: 6px solid var(--color-principal); border-radius: 12px; padding: 0.8rem 1rem; text-decoration: none; color: var(--main-text); box-shadow: var(--sombra); height: 100%; }
+.statCard a:hover { border-left-color: var(--resaltar); }
+.statCard strong { font-family: var(--titulos); font-size: 1.9rem; line-height: 1.1; color: var(--header); }
+.statCard span { color: var(--header); font-size: 0.85rem; }
+.adminCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
+.adminCols > * { min-width: 0; }
+.adminCols h2, .card h2 { font-size: 1.2rem; }
+
+.barList { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.barList li { display: grid; grid-template-columns: 110px 1fr 28px; gap: 0.6rem; align-items: center; font-size: 0.9rem; }
+.barEtiqueta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barPista { height: 12px; border-radius: 8px; background: var(--main-background); overflow: hidden; }
+.barRelleno { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--boton), var(--color-principal)); }
+.sparkline { margin: 0; } .sparkline svg { width: 100%; height: auto; }
+.listaRank { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+ol.listaRank { counter-reset: r; } ol.listaRank li::before { counter-increment: r; content: counter(r) "."; font-weight: 700; color: var(--action-color); margin-right: 0.4rem; }
+.listaRank li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.3rem 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px dashed var(--borde); font-size: 0.93rem; }
+.listaRank li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.listaRank li > span:last-child { color: var(--header); white-space: nowrap; }
+
+.tablaWrap { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabla th { text-align: left; background: var(--main-background); padding: 0.65rem 0.8rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--header); white-space: nowrap; }
+.tabla td { padding: 0.6rem 0.8rem; border-top: 1px solid var(--borde); vertical-align: middle; }
+.tabla tr:hover td { background: var(--principal-suave); }
+.tabla select { font: inherit; border: 1.5px solid var(--borde); border-radius: 8px; padding: 0.3rem 0.4rem; background: #fff; }
+.acciones { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.miniatura { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; display: block; }
+.miniatura.vacia { background: var(--principal-suave); }
+.celdaUsuario { display: flex; gap: 0.6rem; align-items: center; }
+.filtrosAdmin { max-width: 560px; }
+.permisos { margin-bottom: 1.2rem; }
+.permisos p { margin: 0.4rem 0 0; font-size: 0.92rem; }
+
+.formInline { margin-bottom: 1.2rem; border-top: 5px solid var(--hover-bottun); }
+.barraGuardar { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.6rem; }
+.recetaForm .card { margin-bottom: 1.2rem; }
+.filaEditor { display: grid; gap: 0.5rem; margin-bottom: 0.6rem; align-items: start; }
+.filaEditor input, .filaEditor textarea { font: inherit; border: 1.5px solid var(--borde); border-radius: 8px; padding: 0.5rem 0.6rem; width: 100%; background: #fff; }
+.filaEditor textarea { min-height: 70px; resize: vertical; }
+.ingFila { grid-template-columns: 2fr 0.8fr 1fr 1.4fr auto; }
+.pasoFila { grid-template-columns: auto 1fr 90px auto; }
+.pasoNum { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--hover-bottun); color: #fff; font-weight: 700; margin-top: 0.3rem; }
+.pasoBotones { display: flex; gap: 0.2rem; }
+.barraGuardar { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--main-background) 30%); padding: 1rem 0 0.4rem; }
+
+.imagePicker { display: grid; gap: 0.6rem; justify-items: start; }
+.imagePicker img, .imagePickerVacio { width: 260px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--borde); }
+.imagePickerVacio { display: grid; place-items: center; background: var(--main-background); color: var(--header); border-style: dashed; }
+.imagePickerBotones { display: flex; gap: 0.5rem; }
+.subirZona { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.7rem; max-height: 340px; overflow-y: auto; }
+.galeriaItem { display: grid; gap: 0.3rem; background: #fff; border: 2px solid var(--borde); border-radius: 10px; padding: 0.3rem; cursor: pointer; font: inherit; text-align: left; }
+.galeriaItem:hover { border-color: var(--action-color); }
+.galeriaItem img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.galeriaItem span { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.galeriaAdmin { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.imagenCard { margin: 0; padding: 0; overflow: hidden; }
+.imagenCard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.imagenCard figcaption { display: grid; gap: 0.35rem; padding: 0.8rem; justify-items: start; }
+.imagenCard strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.modalFondo { position: fixed; inset: 0; z-index: 200; background: rgba(51, 51, 51, 0.55); display: grid; place-items: center; padding: 1rem; }
+.modal { width: 100%; max-height: 90vh; overflow: auto; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra-alta); padding: 1.2rem 1.4rem; }
+.modal:focus { outline: none; }
+.modalCabeza { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.modalCabeza h3 { margin: 0; }
+.modalPie { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+
+@media (max-width: 900px) {
+    .adminShell { grid-template-columns: minmax(0, 1fr); }
+    .adminMenu { position: static; }
+    .adminMenu nav { display: flex; overflow-x: auto; gap: 0.3rem; padding-bottom: 0.2rem; }
+    .adminMenu a { white-space: nowrap; }
+}
+@media (max-width: 700px) {
+    .ingFila { grid-template-columns: 1fr 1fr; }
+    .ingFila input:first-child { grid-column: 1 / -1; }
+    .pasoFila { grid-template-columns: auto 1fr; }
+    .pasoFila input, .pasoBotones { grid-column: 2; }
+}

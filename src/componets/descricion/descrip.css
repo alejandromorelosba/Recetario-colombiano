@@ -1,93 +1,15 @@
-/** cuadricula: maximo 2 por fila, el resto baja **/
-.descripGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 20px;
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 0 10px;
-}
-
-/** tarjeta **/
-.descrip {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
-
-.descripMiniatura {
-    display: block;
-    border-radius: 12px;
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
-}
-
-.descripImg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.25s ease;
-}
-
-.descripMiniatura:hover .descripImg {
-    transform: scale(1.04);
-}
-
-.descripInfo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0 4px;
-}
-
-.descripTitulo {
-    margin: 0;
-    font-size: 1.1rem;
-    line-height: 1.3;
-}
-
-.descripTitulo a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.descripTitulo a:hover {
-    text-decoration: underline;
-}
-
-/* maximo 2 lineas de descripcion */
-.descripTexto {
-    margin: 0;
-    font-size: 0.9rem;
-    opacity: 0.8;
-    display: -webkit-box;
-    line-clamp: 2;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.btnReceta {
-    align-self: flex-start;
-    margin-top: 4px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    font-weight: bold;
-    text-decoration: none;
-    background-color: var(--boton);
-    color: var(--header);
-    transition: background-color 0.2s ease;
-}
-
-.btnReceta:hover {
-    background-color: var(--resaltar);
-}
-
-/* en pantallas pequenas: 1 por fila */
-@media (max-width: 600px) {
-    .descripGrid {
-        grid-template-columns: 1fr;
-    }
-}
+.descrip { display: flex; flex-direction: column; background: var(--tarjetas); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); transition: transform 0.18s, box-shadow 0.18s; }
+.descrip:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+.descripMiniatura { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--principal-suave); overflow: hidden; }
+.descripImg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+.descrip:hover .descripImg { transform: scale(1.05); }
+.descripSinImg { display: grid; place-items: center; height: 100%; font-family: var(--titulos); font-size: 3.5rem; color: var(--action-color); opacity: 0.55; }
+.descripCat { position: absolute; left: 0.7rem; top: 0.7rem; box-shadow: var(--sombra); }
+.descripInfo { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
+.descripTitulo { margin: 0; font-size: 1.25rem; }
+.descripTitulo a { color: var(--main-text); text-decoration: none; }
+.descripTitulo a:hover { color: var(--action-color); }
+.descripMeta { display: grid; gap: 0.3rem; }
+.descripDatos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.85rem; color: var(--header); }
+.descripTexto { margin: 0; color: var(--header); font-size: 0.93rem; flex: 1; }
+.btnReceta { align-self: flex-start; margin-top: 0.3rem; }

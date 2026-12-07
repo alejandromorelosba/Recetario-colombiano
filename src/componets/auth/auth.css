@@ -1,0 +1,9 @@
+/* Estilos compartidos por Iniciar sesión y Registrarse */
+.auth-page { display: grid; place-items: center; padding: 2.5rem 1rem; }
+.auth-card { width: min(440px, 100%); background: var(--tarjetas); border: 1px solid var(--borde); border-top: 6px solid var(--color-principal); border-radius: var(--radio); box-shadow: var(--sombra-alta); padding: 2rem 1.8rem; }
+.auth-card h2 { margin-bottom: 0.2rem; font-size: 1.8rem; }
+.auth-card .subtitulo { color: var(--header); margin-bottom: 1.4rem; }
+.auth-card form > .btn { width: 100%; margin-top: 0.4rem; }
+.campo-password { position: relative; }
+.campo-password .toggle-password { position: absolute; right: 0.5rem; top: 1.85rem; background: none; border: 0; color: var(--hover-bottun); font: inherit; font-size: 0.82rem; cursor: pointer; padding: 0.3rem 0.5rem; }
+.auth-card .alt { text-align: center; margin: 1.2rem 0 0; color: var(--header); }

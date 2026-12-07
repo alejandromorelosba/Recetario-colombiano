@@ -1,11 +1,5 @@
-import react from "react";
-import NavBar from "../../componets/NavBar/navBar.Jsx";
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./app.jsx";
 
-// barra de navagacion y contenido de la receta
-export default function App() {
-    return (
-        <>
-            <NavBar />
-        </>
-    );
-}
+createRoot(document.getElementById("root")).render(<App />);

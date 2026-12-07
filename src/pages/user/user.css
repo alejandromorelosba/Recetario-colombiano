@@ -1,0 +1,15 @@
+.perfil { padding-top: 1.5rem; }
+.perfilCabecera { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; border-top: 6px solid var(--color-principal); }
+.perfilCabecera h1 { margin: 0; font-size: 1.8rem; }
+.perfilCabecera p { margin: 0 0 0.3rem; }
+.avatarGrande { width: 76px; height: 76px; font-size: 1.6rem; }
+.perfilAcciones { margin-left: auto; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.perfilStats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; padding: 0; margin: 1.2rem 0; }
+.perfilStats li { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 0.9rem; text-align: center; display: grid; }
+.perfilStats strong { font-family: var(--titulos); font-size: 1.8rem; color: var(--header); }
+.perfilStats span { color: var(--header); font-size: 0.88rem; }
+.perfilForms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; align-items: start; }
+.perfilForms h3 { margin-top: 0; }
+.favItem { display: grid; gap: 0.5rem; align-content: start; }
+.favItem .rejilla { grid-template-columns: 1fr; }
+.favItem > .btn { justify-self: start; }

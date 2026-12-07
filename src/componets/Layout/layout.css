@@ -1,0 +1,5 @@
+.pie { background: var(--header); color: var(--main-background); padding: 1.4rem 0; margin-top: 2rem; }
+.pie p { margin: 0.15rem 0; font-size: 0.9rem; }
+.pie .muted { color: var(--principal-suave); opacity: 0.85; }
+.pieFila { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pie::before { content: ""; display: block; height: 5px; margin: -1.4rem 0 1.2rem; background: linear-gradient(90deg, var(--color-principal) 50%, var(--resaltar) 50% 75%, var(--action-color) 75%); }

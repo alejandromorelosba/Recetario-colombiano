@@ -1,6 +1,5 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import Registro from "./app";
+import Registro from "./app.jsx";
 
-const root = createRoot(document.getElementById('root'));
-root.render(<Registro/>);
+createRoot(document.getElementById("root")).render(<Registro />);
