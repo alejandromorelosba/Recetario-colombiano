@@ -6,14 +6,17 @@ const { requireAdmin } = require('../middleware/auth');
 
 // Genera un CRUD (lectura pública, escritura solo admin) para tablas simples.
 // Los nombres de tabla/columna son constantes del código, nunca vienen del usuario.
-function crudRouter({ table, idCol, cols, schema, label }) {
+function crudRouter({ table, idCol, cols, schema, label, countSql }) {
   const router = express.Router();
   const nameCol = cols[0];
 
   router.get(
     '/',
     asyncHandler(async (req, res) => {
-      const { rows } = await db.query(`SELECT * FROM ${table} ORDER BY ${nameCol}`);
+      // recipe_count: cuántas recetas usan el registro (el panel admin evita borrar los que están en uso)
+      const { rows } = await db.query(
+        `SELECT t.*, ${countSql} AS recipe_count FROM ${table} t ORDER BY t.${nameCol}`
+      );
       res.json(rows);
     })
   );
@@ -89,6 +92,7 @@ module.exports = {
     cols: ['category_name', 'category_description'],
     schema: schemas.category,
     label: 'Categoría',
+    countSql: '(SELECT COUNT(*)::int FROM recipe r WHERE r.id_category = t.id_category)',
   }),
   regions: crudRouter({
     table: 'region',
@@ -96,6 +100,7 @@ module.exports = {
     cols: ['region_name'],
     schema: schemas.region,
     label: 'Región',
+    countSql: '(SELECT COUNT(*)::int FROM recipe r WHERE r.id_region = t.id_region)',
   }),
   ingredients: crudRouter({
     table: 'ingredient',
@@ -103,5 +108,6 @@ module.exports = {
     cols: ['ingredient_name'],
     schema: schemas.ingredient,
     label: 'Ingrediente',
+    countSql: '(SELECT COUNT(*)::int FROM recipe_ingredients ri WHERE ri.id_ingredient = t.id_ingredient)',
   }),
 };

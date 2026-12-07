@@ -3,7 +3,7 @@ const express = require('express');
 const db = require('../db');
 const schemas = require('../utils/schemas');
 const { HttpError, asyncHandler, parseId } = require('../utils/errors');
-const { assertRecipeExists, ratingSummary } = require('../utils/queries');
+const { assertRecipeExists, ratingSummary, pageInfo } = require('../utils/queries');
 const { authenticate, optionalAuth } = require('../middleware/auth');
 
 const router = express.Router();
@@ -30,7 +30,7 @@ router.get(
       db.query('SELECT COUNT(*)::int AS total FROM comment WHERE id_recipe = $1', [id]),
     ]);
     const total = count.rows[0].total;
-    res.json({ data: list.rows, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
+    res.json({ data: list.rows, pagination: pageInfo(page, limit, total) });
   })
 );
 

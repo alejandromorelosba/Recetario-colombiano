@@ -16,6 +16,9 @@ async function ratingSummary(idRecipe) {
   return rows[0];
 }
 
+// Estructura única de paginación para todos los listados
+const pageInfo = (page, limit, total) => ({ page, limit, total, pages: Math.ceil(total / limit) });
+
 const escapeLike = (s) => s.replace(/[\\%_]/g, '\\$&');
 
-module.exports = { assertRecipeExists, ratingSummary, escapeLike };
+module.exports = { assertRecipeExists, ratingSummary, escapeLike, pageInfo };

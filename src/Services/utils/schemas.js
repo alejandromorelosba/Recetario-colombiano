@@ -58,6 +58,7 @@ const recipeBase = z.object({
   intro: z.string().trim().max(10000).nullable().optional(),
   history: z.string().trim().max(20000).nullable().optional(),
   side_dish: optText(255),
+  curiosities: z.string().trim().max(5000).nullable().optional(),
   servings: z.number().int().min(1).max(1000).nullable().optional(),
   id_category: z.number().int().positive(),
   id_region: z.number().int().positive(),
@@ -87,7 +88,32 @@ const comment = z.object({
 });
 const rating = z.object({ puntos: z.number().int().min(1).max(5) });
 
+const uuid = z.string().uuid('ID de usuario inválido');
+
+const updateProfile = z.object({
+  username: z
+    .string()
+    .trim()
+    .min(3, 'Mínimo 3 caracteres')
+    .max(45)
+    .regex(/^[A-Za-z0-9_.-]+$/, 'Solo letras, números, punto, guion y guion bajo'),
+});
+
+const changePassword = z.object({
+  current_password: z.string().min(1, 'Escribe tu contraseña actual'),
+  new_password: z.string().min(8, 'Mínimo 8 caracteres').max(72, 'Máximo 72 caracteres'),
+});
+
+const userRole = z.object({ role: z.enum(['user', 'admin']) });
+
+const userListQuery = z.object({
+  ...pageParams,
+  search: z.string().trim().max(100).optional(),
+  role: z.enum(['user', 'admin']).optional(),
+});
+
 module.exports = {
+  uuid, updateProfile, changePassword, userRole, userListQuery,
   register, login, pagination, recipeListQuery,
   createRecipe, updateRecipe, category, region, ingredient, comment, rating,
 };

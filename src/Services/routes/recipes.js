@@ -2,14 +2,15 @@ const express = require('express');
 const db = require('../db');
 const schemas = require('../utils/schemas');
 const { HttpError, asyncHandler, parseId } = require('../utils/errors');
-const { escapeLike } = require('../utils/queries');
+const { escapeLike, pageInfo } = require('../utils/queries');
 const { optionalAuth, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
 // Campos escalares editables de una receta (lista blanca usada al armar el UPDATE)
 const RECIPE_FIELDS = [
-  'title', 'imagen', 'intro', 'history', 'side_dish', 'servings', 'id_category', 'id_region',
+  'title', 'imagen', 'intro', 'history', 'side_dish', 'curiosities', 'servings',
+  'id_category', 'id_region',
 ];
 
 const SORTS = {
@@ -55,7 +56,7 @@ async function replaceSteps(client, idRecipe, steps) {
 async function getRecipeDetail(id, user) {
   const [recipe, ingredients, steps, rating, mine] = await Promise.all([
     db.query(
-      `SELECT r.id_recipe, r.title, r.imagen, r.intro, r.history, r.side_dish, r.servings,
+      `SELECT r.id_recipe, r.title, r.imagen, r.intro, r.history, r.side_dish, r.curiosities, r.servings,
               r.create_time, r.update_time,
               c.id_category, c.category_name, g.id_region, g.region_name,
               u.id_user AS id_author, u.username AS author
@@ -97,6 +98,7 @@ async function getRecipeDetail(id, user) {
 
   return {
     ...recipe.rows[0],
+    total_time_min: steps.rows.reduce((sum, st) => sum + (st.cooking_time_min || 0), 0),
     ingredients: ingredients.rows,
     steps: steps.rows,
     ...rating.rows[0],
@@ -136,7 +138,9 @@ router.get(
       `SELECT r.id_recipe, r.title, r.imagen, r.intro, r.servings, r.create_time,
               c.id_category, c.category_name, g.id_region, g.region_name,
               ROUND(AVG(k.puntos), 1)::float8 AS promedio_puntos,
-              COUNT(k.id_user)::int AS total_calificaciones
+              COUNT(k.id_user)::int AS total_calificaciones,
+              (SELECT COALESCE(SUM(m.cooking_time_min), 0)::int
+                 FROM recipe_cooking_method m WHERE m.id_recipe = r.id_recipe) AS total_time_min
          FROM recipe r
          JOIN category c ON c.id_category = r.id_category
          JOIN region   g ON g.id_region   = r.id_region
@@ -150,7 +154,7 @@ router.get(
 
     res.json({
       data: rows,
-      pagination: { page: q.page, limit: q.limit, total, pages: Math.ceil(total / q.limit) },
+      pagination: pageInfo(q.page, q.limit, total),
     });
   })
 );
@@ -175,12 +179,12 @@ router.post(
     const id = await db.withTransaction(async (client) => {
       const { rows } = await client.query(
         `INSERT INTO recipe
-           (title, imagen, intro, history, side_dish, servings, id_author, id_category, id_region)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+           (title, imagen, intro, history, side_dish, curiosities, servings, id_author, id_category, id_region)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
          RETURNING id_recipe`,
         [
           data.title, data.imagen ?? null, data.intro ?? null, data.history ?? null,
-          data.side_dish ?? null, data.servings ?? null,
+          data.side_dish ?? null, data.curiosities ?? null, data.servings ?? null,
           req.user.id_user, data.id_category, data.id_region,
         ]
       );

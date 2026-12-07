@@ -15,7 +15,7 @@ async function resolveUser(req) {
   }
   // Se consulta la BD en cada petición: un usuario borrado o con otro rol se refleja de inmediato
   const { rows } = await db.query(
-    'SELECT id_user, username, email, role FROM app_user WHERE id_user = $1',
+    'SELECT id_user, username, email, role, create_time FROM app_user WHERE id_user = $1',
     [payload.sub]
   );
   if (!rows[0]) throw new HttpError(401, 'Usuario no encontrado');
